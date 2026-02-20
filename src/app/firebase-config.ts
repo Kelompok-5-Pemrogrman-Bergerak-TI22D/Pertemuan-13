@@ -8,13 +8,13 @@ import { getStorage } from "firebase/storage";
 
 // Konfigurasi Firebase kamu
 const firebaseConfig = {
-  apiKey: "AIzaSyCMHr08UefPwC80foplYHMFXbC7awCSHbE",
-  authDomain: "geo-patrol-kurir.firebaseapp.com",
-  projectId: "geo-patrol-kurir",
-  storageBucket: "geo-patrol-kurir.firebasestorage.app",
-  messagingSenderId: "628920121720",
-  appId: "1:628920121720:web:89f1da1d9411e2c3a2708d",
-  measurementId: "G-Y7EHEXL6N8"
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID",
+  measurementId: "YOUR_MEASUREMENT_ID",
 };
 
 // Initialize Firebase
