@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Login Kurir</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-wrapper">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Masuk ke Aplikasi</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item lines="full">
+          <ion-input
+            label="Email"
+            labelPlacement="floating"
+            type="email"
+            [(ngModel)]="email">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-input
+            label="Password"
+            labelPlacement="floating"
+            type="password"
+            [(ngModel)]="password">
+          </ion-input>
+        </ion-item>
+
+        <ion-button expand="block" (click)="login()" [disabled]="isLoading">
+          LOGIN
+        </ion-button>
+
+        <ion-button expand="block" fill="outline" (click)="register()" [disabled]="isLoading">
+          REGISTER
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

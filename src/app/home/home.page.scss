@@ -1,0 +1,305 @@
+/* ==============================
+   MAP SECTION
+   ============================== */
+
+.map-section {
+  position: relative;
+  width: 100%;
+  height: 42vh;
+  min-height: 200px;
+  max-height: 320px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+/* Leaflet map container */
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Leaflet fix di WebView Android */
+:host ::ng-deep .leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  background: #e8f4f8;
+}
+
+:host ::ng-deep .leaflet-tile-pane {
+  opacity: 1;
+}
+
+/* Custom marker */
+:host ::ng-deep .custom-marker {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:host ::ng-deep .marker-dot {
+  width: 14px;
+  height: 14px;
+  background: #1d4ed8;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(29,78,216,0.5);
+  position: relative;
+  z-index: 2;
+}
+
+:host ::ng-deep .marker-pulse {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  background: rgba(29, 78, 216, 0.2);
+  border-radius: 50%;
+  animation: leaflet-pulse 2s ease-out infinite;
+}
+
+@keyframes leaflet-pulse {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ==============================
+   MAP OVERLAY STATES
+   ============================== */
+
+.map-overlay-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* z-index lebih tinggi dari map tapi hanya saat non-ready */
+  z-index: 10;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  padding: 16px;
+  pointer-events: none;
+
+  ion-icon {
+    font-size: 36px;
+    color: #94a3b8;
+  }
+
+  small {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+
+  &.warning {
+    background: rgba(254, 252, 232, 0.95);
+    ion-icon { color: #eab308; }
+    color: #713f12;
+    small { color: #92400e; }
+  }
+
+  &.error {
+    background: rgba(254, 242, 242, 0.95);
+    ion-icon { color: #ef4444; }
+    color: #991b1b;
+  }
+}
+
+/* Spinner */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #cbd5e1;
+  border-top-color: #1d4ed8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==============================
+   KOORDINAT BAR
+   ============================== */
+
+.koordinat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1d4ed8;
+  padding: 10px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.koordinat-bar.gps-off {
+  background: #64748b;
+}
+
+.koordinat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.koordinat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.65);
+}
+
+.koordinat-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+}
+
+.koordinat-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255,255,255,0.25);
+  margin: 0 16px;
+}
+
+.gps-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fef08a;
+  background: rgba(0,0,0,0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 8px;
+
+  ion-icon { font-size: 12px; }
+}
+
+/* ==============================
+   FORM WRAPPER
+   ============================== */
+
+.form-wrapper {
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+
+  ion-icon {
+    font-size: 20px;
+    color: #1d4ed8;
+  }
+}
+
+.input-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.custom-input {
+  --background: #f1f5f9;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --inner-padding-end: 0;
+  border-radius: 12px;
+}
+
+.input-icon {
+  font-size: 18px;
+  color: #94a3b8;
+  margin-right: 8px;
+}
+
+/* ==============================
+   FOTO
+   ============================== */
+
+.foto-preview {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.foto-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(22, 163, 74, 0.92);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  ion-icon { font-size: 14px; }
+}
+
+.foto-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100px;
+  background: #f1f5f9;
+  border-radius: 14px;
+  border: 2px dashed #cbd5e1;
+  color: #94a3b8;
+  font-size: 13px;
+
+  ion-icon {
+    font-size: 28px;
+    color: #cbd5e1;
+  }
+}
+
+/* ==============================
+   TOMBOL KIRIM
+   ============================== */
+
+.kirim-btn {
+  --background: #1d4ed8;
+  --background-activated: #1e40af;
+  --border-radius: 14px;
+  --box-shadow: 0 4px 16px rgba(29, 78, 216, 0.35);
+  height: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 4px;
+}
